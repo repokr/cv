@@ -45,6 +45,19 @@ h3 { font-size: 1.05rem; line-height: 1.5; margin: 2rem 0 .5rem; }
 .glance li { margin: .35rem 0; }
 .glance .g-sub { display: block; font-size: .85rem; color: var(--muted); line-height: 1.6; }
 .glance ul.g-secs { margin: .6rem 0 0; padding-left: 1.4rem; font-size: .9rem; }
+.lead {
+  margin: 1.25rem 0; padding: .7rem 1rem .7rem .9rem; font-size: 1rem;
+  background: var(--lead-bg); border-left: 5px solid var(--accent); border-radius: 2px;
+  --lead-bg: #eef3fa;
+}
+.lead h2.lead-h { margin: 0 0 .3rem; padding: 0; border: 0; font-size: 1rem; }
+.lead ul, .lead ol { margin: 0; padding-left: 1.3rem; }
+.lead li { margin: .3rem 0; }
+.lead p { margin: .3rem 0; }
+.lead a { overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) {
+  .lead { --lead-bg: #1d2633; }
+}
 .body p.blk {
   margin: 1.4rem 0 .3rem; font-size: .8rem; font-weight: 700; letter-spacing: .04em;
   color: var(--muted); text-transform: none;
@@ -76,6 +89,7 @@ h3 { font-size: 1.05rem; line-height: 1.5; margin: 2rem 0 .5rem; }
   main { max-width: none; padding: 0; }
   .pager, .site-foot { display: none; }
   .glance { border: 1px solid var(--line); }
+  .lead { --lead-bg: #fff; border: 1px solid var(--line); border-left: 4px solid #000; break-inside: avoid; }
   h2, h3 { break-after: avoid; }
   .table-wrap { overflow: visible; }
   .table-wrap table { min-width: 0; }
