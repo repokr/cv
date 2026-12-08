@@ -114,3 +114,25 @@ html { scroll-behavior: smooth; }
   .table-wrap table, .table-wrap.wide table { min-width: 0; }
   .body .src a::after { content: none; }
 }
+/* 일본어 페이지 (<html lang="ja">) — 시스템 글꼴만, 한국어 페이지 조판은 그대로 */
+html:lang(ja) body {
+  font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic",
+    "Meiryo", "Noto Sans JP", "Noto Sans CJK JP", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  word-break: normal;
+  line-break: strict;
+}
+/* 언어 전환 (한국어 | 日本語): 고지문 위, 작게 */
+.lang-switch { margin: .5rem 0 0; font-size: .8rem; color: var(--muted); }
+.lang-switch [aria-current] { color: var(--fg); font-weight: 600; }
+.lang-switch a { text-decoration: none; border-bottom: 1px solid currentColor; }
+.lang-switch a:hover, .lang-switch a:focus-visible { border-bottom-width: 2px; }
+.lang-switch :lang(ja) {
+  font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic",
+    "Meiryo", "Noto Sans JP", sans-serif;
+}
+.lang-switch :lang(ko) {
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+@media print {
+  .lang-switch { display: none; }
+}
