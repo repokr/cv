@@ -85,11 +85,23 @@ h3 { font-size: 1.05rem; line-height: 1.5; margin: 2rem 0 .5rem; }
 .pager .next { margin-left: auto; text-align: right; }
 .site-foot { font-size: .75rem; color: var(--muted); padding-top: 0; padding-bottom: 2rem; }
 .site-foot a { color: var(--muted); }
+/* 맨 위로 버튼 (스크립트 없이; 지원 브라우저에선 스크롤하면 나타남) */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.to-top { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  font-size: 1.2rem; text-decoration: none; opacity: .85; z-index: 10; }
+.to-top:hover, .to-top:focus-visible { opacity: 1; outline: 2px solid var(--accent); outline-offset: 2px; }
+@supports (animation-timeline: scroll()) {
+  @keyframes to-top-show { from { opacity: 0; visibility: hidden; } to { opacity: .85; visibility: visible; } }
+  .to-top { animation: to-top-show linear both; animation-timeline: scroll(root); animation-range: 0 40vh; }
+}
 @media print {
   :root { --fg: #000; --muted: #444; --bg: #fff; --line: #bbb; --accent: #000; --box: #fff; }
   body { font-size: 10.5pt; line-height: 1.6; }
   main { max-width: none; padding: 0; }
-  .pager, .site-foot { display: none; }
+  .pager, .site-foot, .to-top { display: none; }
   .glance { border: 1px solid var(--line); }
   .lead { --lead-bg: #fff; border: 1px solid var(--line); border-left: 4px solid #000; break-inside: avoid; }
   h2, h3 { break-after: avoid; }
