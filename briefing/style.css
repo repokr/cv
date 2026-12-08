@@ -85,6 +85,11 @@ h3 { font-size: 1.05rem; line-height: 1.5; margin: 2rem 0 .5rem; }
 .pager .next { margin-left: auto; text-align: right; }
 .site-foot { font-size: .75rem; color: var(--muted); padding-top: 0; padding-bottom: 2rem; }
 .site-foot a { color: var(--muted); }
+/* 음성 브리핑 */
+.listen { margin: 1rem 0; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--box); }
+.listen-h { margin: 0 0 .4rem; font-size: .9rem; font-weight: 600; }
+.listen-len { font-weight: 400; color: var(--muted); margin-left: .3rem; }
+.listen audio { width: 100%; display: block; }
 /* 맨 위로 버튼 (스크립트 없이; 지원 브라우저에선 스크롤하면 나타남) */
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -101,7 +106,7 @@ html { scroll-behavior: smooth; }
   :root { --fg: #000; --muted: #444; --bg: #fff; --line: #bbb; --accent: #000; --box: #fff; }
   body { font-size: 10.5pt; line-height: 1.6; }
   main { max-width: none; padding: 0; }
-  .pager, .site-foot, .to-top { display: none; }
+  .pager, .site-foot, .to-top, .listen { display: none; }
   .glance { border: 1px solid var(--line); }
   .lead { --lead-bg: #fff; border: 1px solid var(--line); border-left: 4px solid #000; break-inside: avoid; }
   h2, h3 { break-after: avoid; }
