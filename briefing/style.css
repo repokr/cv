@@ -136,3 +136,10 @@ html:lang(ja) body {
 @media print {
   .lang-switch { display: none; }
 }
+/* 스크롤해도 재생바가 화면 위에 붙어 따라온다(오너 요청 2026-12-11: 원문 보며 일시정지) */
+.listen { position: sticky; top: 0; z-index: 9; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+main:has(.listen) [id] { scroll-margin-top: 6.5rem; }
+@media (max-width: 40rem) {
+  .listen { padding: .4rem .6rem; }
+  .listen-h { margin-bottom: .2rem; font-size: .8rem; }
+}
