@@ -143,3 +143,6 @@ main:has(.listen) [id] { scroll-margin-top: 6.5rem; }
   .listen { padding: .4rem .6rem; }
   .listen-h { margin-bottom: .2rem; font-size: .8rem; }
 }
+.listen-en { margin: 1rem 0; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--box); }
+.listen-en audio { width: 100%; display: block; }
+@media print { .listen-en { display: none; } }
